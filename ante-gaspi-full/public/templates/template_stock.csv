@@ -1,0 +1,4 @@
+sku,quantite,seuil_min,seuil_max
+VEG-001,45.5,10,100
+BOU-001,20,5,50
+LAI-001,60,15,120

@@ -1,0 +1,72 @@
+STRUCTURE ATTENDUE DE VOS FICHIERS
+===================================
+
+Votre dossier (peu importe son nom, ex: "Bureau\AnteGaspi") doit contenir EXACTEMENT :
+
+MonDossier\
+├── install.bat                  ← le script d'installation
+├── README_INSTALLATION.md       ← le guide
+└── ante-gaspi\                  ← LE DOSSIER DU CODE (extrait du ZIP)
+    ├── app\
+    │   ├── Console\
+    │   ├── Http\
+    │   ├── Imports\
+    │   ├── Models\
+    │   └── Services\
+    ├── ai_service\
+    │   ├── app.py
+    │   └── requirements.txt
+    ├── bootstrap\
+    │   └── app.php
+    ├── config\
+    │   └── services.php
+    ├── database\
+    │   ├── migrations\
+    │   └── seeders\
+    ├── public\
+    │   ├── css\
+    │   └── templates\
+    ├── resources\
+    │   ├── lang\
+    │   └── views\
+    ├── routes\
+    │   ├── web.php
+    │   └── console.php
+    └── .env.example
+
+
+ERREURS COURANTES
+=================
+
+❌ MAUVAIS - install.bat est DANS le dossier ante-gaspi :
+    ante-gaspi\
+    ├── install.bat    ← NON !
+    ├── app\
+    └── ...
+
+❌ MAUVAIS - le dossier s'appelle autrement (ex: après extraction du ZIP) :
+    ante-gaspi-complet\    ← NON, doit s'appeler exactement "ante-gaspi"
+    ├── app\
+    └── ...
+
+✅ BON - install.bat et ante-gaspi\ sont côte à côte :
+    MonDossier\
+    ├── install.bat    ← OUI
+    └── ante-gaspi\    ← OUI, exactement ce nom
+        ├── app\
+        └── ...
+
+
+APRES L'INSTALLATION
+====================
+
+Le script va créer un 3ème dossier "ante-gaspi-app\" à côté :
+
+MonDossier\
+├── install.bat
+├── ante-gaspi\          ← votre code source (ne pas toucher)
+└── ante-gaspi-app\      ← le projet Laravel complet et fonctionnel ✅
+    ├── app\
+    ├── vendor\          ← dépendances PHP (généré par composer)
+    ├── .env             ← votre configuration
+    └── artisan          ← pour lancer php artisan serve
