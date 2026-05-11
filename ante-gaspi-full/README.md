@@ -276,3 +276,42 @@ Les fichiers de traduction sont dans `resources/lang/fr/messages.php` et `resour
 | `gestionnaire` | Dashboard, prédictions, stock, calendrier, support, import |
 | `admin` | Tout ci-dessus + gestion utilisateurs et magasin |
 | `super-admin` | Tout + vue globale multi-magasins |
+
+
+
+📦 Import Produits
+ColonneSignificationExempleskuCode unique du produit — c'est l'identifiant qui relie les 3 fichiers entre eux. Inventez un code court et logique.VEG-001nomNom complet du produit tel qu'il apparaîtra dans l'applicationTomates cerisescategorieFamille du produit — libre, sert à regrouper dans les listesLégumesuniteUnité de mesure utilisée pour le stock et les commandeskg ou L ou pièceprix_unitairePrix d'achat d'une unité, en euros, avec un point comme séparateur décimal3.50dlc_joursDurée de vie en jours — combien de jours le produit est consommable après réception7
+Exemple de fichier CSV produits :
+sku,nom,categorie,unite,prix_unitaire,dlc_jours
+VEG-001,Tomates cerises,Légumes,kg,3.50,7
+BOU-001,Pain de campagne,Boulangerie,pièce,2.80,3
+LAI-001,Lait entier,Laitier,L,1.20,14
+VIA-001,Poulet entier,Viandes,kg,8.90,5
+
+📈 Import Ventes
+ColonneSignificationExempleskuCode du produit — doit correspondre exactement à un SKU déjà importé dans ProduitsVEG-001dateDate de la vente au format année-mois-jour obligatoirement2024-03-15quantite_vendueQuantité vendue ce jour-là, dans l'unité du produit12.5chiffre_affairesRecette générée par ce produit ce jour-là, en euros. Peut être laissé vide.43.75
+Exemple de fichier CSV ventes :
+sku,date,quantite_vendue,chiffre_affaires
+VEG-001,2024-03-15,12.5,43.75
+VEG-001,2024-03-16,9.0,31.50
+BOU-001,2024-03-15,8,22.40
+LAI-001,2024-03-15,15,18.00
+
+⚠️ C'est ce fichier qui alimente l'IA — plus vous avez d'historique (idéalement 3 mois), plus les prédictions seront précises.
+
+
+🗃️ Import Stocks
+ColonneSignificationExempleskuCode du produit — doit correspondre exactement à un SKU déjà importé dans ProduitsVEG-001quantiteStock actuel en ce moment dans votre entrepôt, dans l'unité du produit45.5seuil_minSeuil d'alerte minimum — en dessous de cette quantité, le stock apparaît en rouge10seuil_maxCapacité maximale de stockage — sert à afficher la barre de niveau en %100
+Exemple de fichier CSV stocks :
+sku,quantite,seuil_min,seuil_max
+VEG-001,45.5,10,100
+BOU-001,20,5,50
+LAI-001,60,15,120
+VIA-001,8,5,40
+
+💡 Règle d'or — ordre d'import
+Toujours importer dans cet ordre :
+1. Produits en premier   ← crée les références SKU
+2. Stocks ensuite        ← utilise les SKU
+3. Ventes en dernier     ← utilise les SKU + alimente l'IA
+Si vous importez Ventes ou Stocks avant Produits, les lignes seront ignorées car les SKU n'existent pas encore.
