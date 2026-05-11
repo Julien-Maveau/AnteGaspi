@@ -15,9 +15,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Rôles
-        $roleSuperAdmin = Role::firstOrCreate(['name' => 'super-admin',   'guard_name' => 'web']);
-        $roleAdmin      = Role::firstOrCreate(['name' => 'admin',         'guard_name' => 'web']);
-        $roleManager    = Role::firstOrCreate(['name' => 'gestionnaire',  'guard_name' => 'web']);
+        $roleSuperAdmin = Role::updateOrCreate(['name' => 'super-admin',   'guard_name' => 'web']);
+        $roleManager    = Role::updateOrCreate(['name' => 'gestionnaire',  'guard_name' => 'web']);
+        $roleAdmin      = Role::updateOrCreate(['name' => 'admin',         'guard_name' => 'web']);
 
         // Magasins
         $store1 = Store::firstOrCreate(['name' => 'Supermarché Centre-Ville'], [
@@ -28,18 +28,18 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Utilisateurs
-        $sa = User::firstOrCreate(['email' => 'superadmin@antegaspi.fr'], [
+        $sa = User::updateOrCreate(['email' => 'superadmin@antegaspi.fr'], [
             'name' => 'Super Admin', 'password' => Hash::make('Password123!'), 'email_verified_at' => now(),
         ]);
         $sa->syncRoles($roleSuperAdmin);
 
-        $adm = User::firstOrCreate(['email' => 'admin@antegaspi.fr'], [
+        $adm = User::updateOrCreate(['email' => 'admin@antegaspi.fr'], [
             'name' => 'Admin Lyon', 'password' => Hash::make('Password123!'),
             'store_id' => $store1->id, 'email_verified_at' => now(),
         ]);
         $adm->syncRoles($roleAdmin);
 
-        $mgr = User::firstOrCreate(['email' => 'gestionnaire@antegaspi.fr'], [
+        $mgr = User::updateOrCreate(['email' => 'gestionnaire@antegaspi.fr'], [
             'name' => 'Jean Dupont', 'password' => Hash::make('Password123!'),
             'store_id' => $store1->id, 'email_verified_at' => now(),
         ]);
